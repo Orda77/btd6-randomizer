@@ -19,6 +19,10 @@ test("index uses classic scripts in dependency order for file protocol support",
   assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large"/);
   assert.match(
     html,
+    /<meta[\s\S]+name="google-site-verification"[\s\S]+content="jVWiT3exDCgleBxL8-Lv6FV5MT5HuTg3QkQlwWKeekI"/,
+  );
+  assert.match(
+    html,
     /<link[\s\S]+rel="canonical"[\s\S]+href="https:\/\/orda77\.github\.io\/Bloons-TD-6-Tower-Randomizer\/"/,
   );
   assert.match(html, /<script type="application\/ld\+json">/);
