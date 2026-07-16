@@ -10,6 +10,8 @@ await mkdir(dist, { recursive: true });
 await Promise.all([
   cp(resolve(root, "index.html"), resolve(dist, "index.html")),
   cp(resolve(root, "styles.css"), resolve(dist, "styles.css")),
+  cp(resolve(root, "robots.txt"), resolve(dist, "robots.txt")),
+  cp(resolve(root, "sitemap.xml"), resolve(dist, "sitemap.xml")),
   cp(resolve(root, "src"), resolve(dist, "src"), { recursive: true }),
   cp(resolve(root, "assets"), resolve(dist, "assets"), { recursive: true }),
 ]);

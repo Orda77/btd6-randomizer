@@ -2,6 +2,8 @@
 
 An unofficial fan-made randomizer for **Bloons TD 6**. One spin selects a hero and a configurable squad of three to ten towers.
 
+**Live app:** [Bloons TD 6 Tower Randomizer](https://orda77.github.io/Bloons-TD-6-Tower-Randomizer/)
+
 ## Features
 
 - 18 heroes and 25 towers from the BTD6 version 55.0 roster;

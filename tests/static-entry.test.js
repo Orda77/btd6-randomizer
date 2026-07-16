@@ -16,6 +16,14 @@ test("index uses classic scripts in dependency order for file protocol support",
   assert.doesNotMatch(html, /<script[^>]+type=["']module["']/i);
   assert.match(html, /data-language="en"/);
   assert.match(html, /data-language="ru"/);
+  assert.match(html, /<meta name="robots" content="index, follow, max-image-preview:large"/);
+  assert.match(
+    html,
+    /<link[\s\S]+rel="canonical"[\s\S]+href="https:\/\/orda77\.github\.io\/Bloons-TD-6-Tower-Randomizer\/"/,
+  );
+  assert.match(html, /<script type="application\/ld\+json">/);
+  assert.match(html, /"@type": "WebApplication"/);
+  assert.match(html, /Рандомайзер BTD6/);
   assert.match(html, /id="settings-button"/);
   assert.match(html, /id="settings-overlay"/);
   assert.equal((html.match(/data-background-option=/g) ?? []).length, 4);

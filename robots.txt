@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://orda77.github.io/Bloons-TD-6-Tower-Randomizer/sitemap.xml
