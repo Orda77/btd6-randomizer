@@ -11,8 +11,8 @@ const {
 
 const I18N = Object.freeze({
   en: Object.freeze({
-    pageTitle: "BTD6 Randomizer — Random Squad",
-    metaDescription: "Bloons TD 6 randomizer: get one hero and up to ten towers with custom duplicate rules.",
+    pageTitle: "BTD6 Randomizer — Bloons TD 6 Hero & Tower Roulette",
+    metaDescription: "Free BTD6 hero and tower randomizer for Bloons TD 6 challenges. Generate one hero and up to ten towers with filters and rerolls.",
     homeLabel: "BTD6 Randomizer — home",
     rosterVersionTitle: "Roster version",
     rosterLabel: "Roster v55",
@@ -50,6 +50,8 @@ const I18N = Object.freeze({
     quickSpin: "quick spin",
     footerDisclaimer: "Unofficial fan project. Bloons TD 6 belongs to Ninja Kiwi.",
     rosterUpdated: "Roster updated for version 55.0",
+    githubLink: "VIEW ON GITHUB",
+    githubLinkLabel: "View the project on GitHub",
     portraitAlt: "{name} portrait",
     filterButton: "FILTER",
     filterButtonLabel: "Open randomizer filters",
@@ -88,8 +90,8 @@ const I18N = Object.freeze({
     includeItem: "Include {name} in the randomizer",
   }),
   ru: Object.freeze({
-    pageTitle: "BTD6 Randomizer — Случайный отряд",
-    metaDescription: "Рандомайзер для Bloons TD 6: один герой и до десяти башен с настройкой повторов.",
+    pageTitle: "BTD6 Randomizer — Рандомайзер героев и башен Bloons TD 6",
+    metaDescription: "Рандомайзер героев и башен BTD6: создайте случайный отряд из одного героя и до десяти башен с фильтрами и перевыбором.",
     homeLabel: "BTD6 Randomizer — на главную",
     rosterVersionTitle: "Версия состава персонажей",
     rosterLabel: "Состав v55",
@@ -127,6 +129,8 @@ const I18N = Object.freeze({
     quickSpin: "быстрый запуск",
     footerDisclaimer: "Неофициальный фанатский проект. Bloons TD 6 принадлежит Ninja Kiwi.",
     rosterUpdated: "Данные обновлены для версии 55.0",
+    githubLink: "ПРОЕКТ НА GITHUB",
+    githubLinkLabel: "Открыть страницу проекта на GitHub",
     portraitAlt: "Портрет: {name}",
     filterButton: "ФИЛЬТР",
     filterButtonLabel: "Открыть фильтры рулетки",

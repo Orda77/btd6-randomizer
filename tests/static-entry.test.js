@@ -30,6 +30,13 @@ test("index uses classic scripts in dependency order for file protocol support",
   assert.doesNotMatch(html, /background(?:Default|Adora|Encrypted|Meadow)Hint/);
   assert.ok(html.indexOf('id="settings-overlay"') < html.indexOf('data-language="en"'));
   assert.match(html, /data-i18n="spin"/);
+  assert.match(html, /class="github-link"/);
+  assert.match(html, /href="https:\/\/github\.com\/Orda77\/Bloons-TD-6-Tower-Randomizer"/);
+  assert.match(html, /target="_blank"/);
+  assert.match(html, /rel="noopener noreferrer"/);
+  assert.match(html, /data-i18n="githubLink"/);
+  assert.match(appSource, /githubLink: "VIEW ON GITHUB"/);
+  assert.match(appSource, /githubLink: "ПРОЕКТ НА GITHUB"/);
   assert.match(html, /id="filter-button"/);
   assert.match(html, /class="filter-button roulette-filter-button"/);
   assert.ok(html.indexOf('id="randomize-button"') < html.indexOf('id="filter-button"'));
