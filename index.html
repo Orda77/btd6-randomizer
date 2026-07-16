@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Bloons TD 6 randomizer: get one hero and up to ten towers with custom duplicate rules."
+    />
+    <meta name="theme-color" content="#101a43" />
+    <title>BTD6 Randomizer — Random Squad</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="custom-background" id="custom-background" aria-hidden="true"></div>
+    <div class="background-grid" aria-hidden="true"></div>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <img class="bloon bloon-red" src="./assets/images/balloons/red.webp" alt="" aria-hidden="true" />
+    <img class="bloon bloon-blue" src="./assets/images/balloons/blue.webp" alt="" aria-hidden="true" />
+    <img class="bloon bloon-green" src="./assets/images/balloons/green.webp" alt="" aria-hidden="true" />
+    <img class="bloon bloon-yellow" src="./assets/images/balloons/yellow.webp" alt="" aria-hidden="true" />
+    <img class="bloon bloon-pink" src="./assets/images/balloons/pink.webp" alt="" aria-hidden="true" />
+    <img class="bloon bloon-purple" src="./assets/images/balloons/purple.webp" alt="" aria-hidden="true" />
+    <img class="bloon bloon-zebra" src="./assets/images/balloons/zebra.webp" alt="" aria-hidden="true" />
+    <img class="bloon bloon-rainbow" src="./assets/images/balloons/rainbow.webp" alt="" aria-hidden="true" />
+
+    <main class="app-shell">
+      <header class="topbar">
+        <a
+          class="brand"
+          href="./"
+          aria-label="BTD6 Randomizer — home"
+          data-i18n-aria-label="homeLabel"
+        >
+          <span class="brand-mark" aria-hidden="true">
+            <span class="brand-die">?</span>
+          </span>
+          <span class="brand-copy">
+            <strong>BTD6</strong>
+            <span>RANDOMIZER</span>
+          </span>
+        </a>
+
+        <div class="topbar-actions">
+          <div class="roster-status" title="Roster version" data-i18n-title="rosterVersionTitle">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span data-i18n="rosterLabel">Roster v55</span>
+          </div>
+
+          <button
+            class="filter-button settings-button"
+            id="settings-button"
+            type="button"
+            aria-label="Open settings"
+            data-i18n-aria-label="settingsButtonLabel"
+          >
+            <svg class="filter-button-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9.7 2h4.6l.7 2.4 1.4.8 2.4-.6 2.3 4-1.7 1.8v1.6l1.7 1.8-2.3 4-2.4-.6-1.4.8-.7 2.4H9.7L9 18l-1.4-.8-2.4.6-2.3-4L4.6 12v-1.6L2.9 8.6l2.3-4 2.4.6L9 4.4 9.7 2Zm2.3 6.4a3.6 3.6 0 1 0 0 7.2 3.6 3.6 0 0 0 0-7.2Z"></path>
+            </svg>
+            <span data-i18n="settingsButton">SETTINGS</span>
+          </button>
+        </div>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow">
+          <span aria-hidden="true">✦</span>
+          <span data-i18n="challengeGenerator">CHALLENGE GENERATOR</span>
+        </div>
+        <h1 id="page-title">
+          <span data-i18n="headingLine1">Build a random</span><br />
+          <span data-i18n="headingLine2">monkey squad</span>
+        </h1>
+        <p>
+          <span data-i18n="introLine1">One hero. 1–10 towers. Your rules.</span><br />
+          <span data-i18n="introLine2">The rest is up to your strategy.</span>
+        </p>
+
+        <div
+          class="pool-summary"
+          aria-label="Randomizer pool summary"
+          data-i18n-aria-label="poolSummaryLabel"
+        >
+          <span><strong id="hero-count">18</strong> <span data-i18n="heroesLabel">heroes</span></span>
+          <i aria-hidden="true"></i>
+          <span><strong id="tower-count">25</strong> <span data-i18n="towersLabel">towers</span></span>
+          <i aria-hidden="true"></i>
+          <span><strong>4</strong> <span data-i18n="categoriesLabel">categories</span></span>
+        </div>
+      </section>
+
+      <section
+        class="loadout"
+        aria-label="Randomly selected squad"
+        data-i18n-aria-label="loadoutLabel"
+        aria-live="polite"
+      >
+        <article class="result-card hero-card" id="hero-card">
+          <div class="card-topline">
+            <span class="card-type"><i class="type-dot"></i> <span data-i18n="yourHero">YOUR HERO</span></span>
+            <div class="card-slot-actions">
+              <button
+                class="card-action"
+                id="hero-reroll-button"
+                type="button"
+                aria-label="Reroll hero"
+                data-i18n-aria-label="rerollHero"
+                title="Reroll hero"
+                data-i18n-title="rerollHero"
+              >
+                ↻
+              </button>
+              <span class="slot-number">01</span>
+            </div>
+          </div>
+          <div class="portrait hero-portrait">
+            <span class="portrait-ring" aria-hidden="true"></span>
+            <img class="portrait-image" id="hero-image" alt="" hidden />
+            <span class="portrait-glyph" id="hero-glyph" aria-hidden="true">🏹</span>
+            <span class="portrait-spark spark-a" aria-hidden="true">✦</span>
+            <span class="portrait-spark spark-b" aria-hidden="true">✦</span>
+          </div>
+          <div class="card-info">
+            <span class="card-kicker" data-i18n="hero">HERO</span>
+            <h2 id="hero-name">Quincy</h2>
+            <p id="hero-title">Son of Quincy</p>
+          </div>
+        </article>
+
+        <div class="tower-section">
+          <div class="section-heading">
+            <span id="tower-heading">3 TOWERS</span>
+            <button
+              class="unique-toggle"
+              id="no-duplicates-toggle"
+              type="button"
+              aria-pressed="true"
+              aria-label="Prevent duplicate towers"
+              data-i18n-aria-label="noDuplicatesLabel"
+            >
+              <i aria-hidden="true">✓</i>
+              <span data-i18n="noDuplicates">NO DUPLICATES</span>
+            </button>
+          </div>
+          <p class="tower-rule-message" id="tower-rule-message" role="status" aria-live="polite" hidden></p>
+          <div class="tower-grid" id="tower-grid"></div>
+        </div>
+      </section>
+
+      <section
+        class="controls"
+        aria-label="Randomizer controls"
+        data-i18n-aria-label="controlsLabel"
+      >
+        <div class="control-buttons">
+          <button class="randomize-button" id="randomize-button" type="button">
+            <span class="button-shine" aria-hidden="true"></span>
+            <span class="dice" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </span>
+            <span class="button-label">
+              <strong data-i18n="spin">SPIN THE ROULETTE</strong>
+              <small data-i18n="newSquad">Generate a new random squad</small>
+            </span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button
+            class="filter-button roulette-filter-button"
+            id="filter-button"
+            type="button"
+            aria-label="Open randomizer filters"
+            data-i18n-aria-label="filterButtonLabel"
+          >
+            <svg class="filter-button-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16l-6 7v5l-4 2v-7L4 5Z"></path>
+            </svg>
+            <span data-i18n="filterButton">FILTER</span>
+            <strong id="filter-count" hidden>0</strong>
+          </button>
+        </div>
+
+        <div class="keyboard-hint"><kbd>R</kbd><span data-i18n="quickSpin">quick spin</span></div>
+      </section>
+
+      <footer>
+        <p data-i18n="footerDisclaimer">Unofficial fan project. Bloons TD 6 belongs to Ninja Kiwi.</p>
+        <span data-i18n="rosterUpdated">Roster updated for version 55.0</span>
+      </footer>
+    </main>
+
+    <div class="settings-overlay" id="settings-overlay" hidden>
+      <section
+        class="settings-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+        aria-describedby="settings-description"
+      >
+        <header class="settings-panel-header">
+          <div>
+            <span class="filter-eyebrow">BTD6 RANDOMIZER</span>
+            <h2 id="settings-title" data-i18n="settingsTitle">SETTINGS</h2>
+            <p id="settings-description" data-i18n="settingsSubtitle">
+              Choose your language and the look of the randomizer.
+            </p>
+          </div>
+          <button
+            class="filter-close"
+            id="settings-close"
+            type="button"
+            aria-label="Close settings"
+            data-i18n-aria-label="closeSettings"
+          >
+            &times;
+          </button>
+        </header>
+
+        <div class="settings-content">
+          <section class="settings-section" aria-labelledby="settings-language-title">
+            <div class="settings-section-heading">
+              <div>
+                <h3 id="settings-language-title" data-i18n="settingsLanguage">LANGUAGE</h3>
+                <p data-i18n="settingsLanguageHint">Select the interface language.</p>
+              </div>
+              <div
+                class="language-switcher settings-language"
+                role="group"
+                aria-label="Language"
+                data-i18n-aria-label="languageLabel"
+              >
+                <button class="language-option" type="button" data-language="en" aria-pressed="true">EN</button>
+                <button class="language-option" type="button" data-language="ru" aria-pressed="false">RU</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-section" aria-labelledby="settings-background-title">
+            <div class="settings-section-heading">
+              <div>
+                <h3 id="settings-background-title" data-i18n="settingsBackground">BACKGROUND</h3>
+                <p data-i18n="settingsBackgroundHint">Choose one of four background styles.</p>
+              </div>
+            </div>
+
+            <div class="background-options" id="background-options">
+              <button
+                class="background-option"
+                type="button"
+                data-background-option="default"
+                aria-pressed="true"
+                aria-label="Use standard background"
+                data-i18n-aria-label="selectBackgroundDefault"
+              >
+                <span class="background-preview background-preview-default" aria-hidden="true"></span>
+                <span class="background-option-copy">
+                  <strong data-i18n="backgroundDefault">STANDARD</strong>
+                </span>
+                <i aria-hidden="true">✓</i>
+              </button>
+
+              <button
+                class="background-option"
+                type="button"
+                data-background-option="adora-temple"
+                aria-pressed="false"
+                aria-label="Use Adora's Temple background"
+                data-i18n-aria-label="selectBackgroundAdora"
+              >
+                <span class="background-preview background-preview-adora" aria-hidden="true"></span>
+                <span class="background-option-copy">
+                  <strong data-i18n="backgroundAdora">ADORA'S TEMPLE</strong>
+                </span>
+                <i aria-hidden="true">✓</i>
+              </button>
+
+              <button
+                class="background-option"
+                type="button"
+                data-background-option="encrypted"
+                aria-pressed="false"
+                aria-label="Use Encrypted background"
+                data-i18n-aria-label="selectBackgroundEncrypted"
+              >
+                <span class="background-preview background-preview-encrypted" aria-hidden="true"></span>
+                <span class="background-option-copy">
+                  <strong data-i18n="backgroundEncrypted">ENCRYPTED</strong>
+                </span>
+                <i aria-hidden="true">✓</i>
+              </button>
+
+              <button
+                class="background-option"
+                type="button"
+                data-background-option="monkey-meadow"
+                aria-pressed="false"
+                aria-label="Use Monkey Meadow background"
+                data-i18n-aria-label="selectBackgroundMeadow"
+              >
+                <span class="background-preview background-preview-meadow" aria-hidden="true"></span>
+                <span class="background-option-copy">
+                  <strong data-i18n="backgroundMeadow">MONKEY MEADOW</strong>
+                </span>
+                <i aria-hidden="true">✓</i>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <footer class="settings-panel-footer">
+          <p data-i18n="settingsSavedHint">Changes are saved automatically.</p>
+          <button class="filter-done" id="settings-done" type="button" data-i18n="done">DONE</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="filter-overlay" id="filter-overlay" hidden>
+      <section
+        class="filter-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="filter-title"
+        aria-describedby="filter-description"
+      >
+        <header class="filter-panel-header">
+          <div>
+            <span class="filter-eyebrow">BTD6 RANDOMIZER</span>
+            <h2 id="filter-title" data-i18n="filterTitle">RANDOMIZER POOL</h2>
+            <p id="filter-description" data-i18n="filterSubtitle">
+              Choose which heroes and towers can appear in the roulette.
+            </p>
+          </div>
+          <button
+            class="filter-close"
+            id="filter-close"
+            type="button"
+            aria-label="Close filters"
+            data-i18n-aria-label="closeFilters"
+          >
+            &times;
+          </button>
+        </header>
+
+        <div class="filter-stats">
+          <div>
+            <strong id="filter-hero-count">18 / 18</strong>
+            <span data-i18n="heroesInPool">heroes in pool</span>
+          </div>
+          <div>
+            <strong id="filter-tower-count">25 / 25</strong>
+            <span data-i18n="towersInPool">towers in pool</span>
+          </div>
+          <button class="filter-reset" id="filter-reset" type="button" data-i18n="resetFilters">
+            RESET ALL
+          </button>
+        </div>
+
+        <div class="filter-content">
+          <section class="filter-section" aria-labelledby="filter-heroes-title">
+            <div class="filter-section-title">
+              <h3 id="filter-heroes-title" data-i18n="filterHeroes">HEROES</h3>
+              <span>18</span>
+            </div>
+            <div class="filter-grid filter-grid-heroes" id="hero-filter-list"></div>
+          </section>
+
+          <section class="filter-section" aria-labelledby="filter-towers-title">
+            <div class="filter-section-title">
+              <h3 id="filter-towers-title" data-i18n="filterTowers">TOWERS</h3>
+              <span>25</span>
+            </div>
+            <div class="filter-grid" id="tower-filter-list"></div>
+          </section>
+        </div>
+
+        <footer class="filter-panel-footer">
+          <p id="filter-message" role="status">
+            Keep at least 1 hero and 3 towers in the pool.
+          </p>
+          <button class="filter-done" id="filter-done" type="button" data-i18n="done">DONE</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <script src="./src/data.js"></script>
+    <script src="./src/roulette.js"></script>
+    <script src="./src/app.js"></script>
+  </body>
+</html>

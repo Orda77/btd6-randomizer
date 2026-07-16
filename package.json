@@ -1,0 +1,16 @@
+{
+  "name": "btd6-randomizer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Генератор случайного героя и трёх башен для Bloons TD 6",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/dev-server.mjs dist 4173",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
